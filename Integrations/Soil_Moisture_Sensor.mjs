@@ -1,5 +1,5 @@
 import * as exposes from 'zigbee-herdsman-converters/lib/exposes';
-import { deviceEndpoints, numeric, setupConfigureForBinding } from 'zigbee-herdsman-converters/lib/modernExtend';
+import { deviceEndpoints, identify, numeric, setupConfigureForBinding } from 'zigbee-herdsman-converters/lib/modernExtend';
 
 // Constants
 const NUMBER_OF_SENSORS = 6;
@@ -101,6 +101,7 @@ export default {
       access: 'ALL',
       entityCategory: 'config',
     }),
+    identify(), // Identify button with the option identify_timeout: the built-in LED blinks
     {
       // Bind the sensor voltage endpoints, so that the device can report a value it corrected (e.g. rejected write).
       configure: [setupConfigureForBinding('genAnalogOutput', 'input', Object.keys(sensorVoltageEndpointMapping))],

@@ -124,7 +124,7 @@ python -m esptool --chip esp32c6 --port /dev/ttyACM0 --baud 460800 --before defa
 
 * Sensor Calibration: In Zigbee2MQTT (or ZHA), set `sensor_voltage_dry` to the sensor voltage (mV) measured in dry soil (0%) and `sensor_voltage_wet` to the sensor voltage (mV) measured in wet soil (100%). Both values must be between 0 mV and 3300 mV and differ by at least 50 mV. A value outside these limits is rejected and the previous value is restored. The values are stored on the device, so they are kept after a power cycle and after reconnecting the device. Use the sensor raw value (`raw_value_sensor_1` ... `raw_value_sensor_6`) to read the sensor voltage in dry and in wet soil.
 
-* Identify: `Identify` from Home Assistant (ZHA) blinks the built-in LED for the requested time.
+* Identify: `Identify` from Zigbee2MQTT or Home Assistant blinks the built-in LED for the requested time.
 
 * Waterproofing: Soil moisture sensors are usually exposed to water and require waterproofing. The sensor enclosure is not waterproof, so use nail polish, conformal coating, epoxy, or another sealant to prevent corrosion and damage to the device and sensors.
 

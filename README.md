@@ -11,7 +11,7 @@ The device has two kinds of parts, joined by three-wire cables:
 * Controller: A Waveshare ESP32-C6-Zero module on a small custom circuit board, housed in a 3D-printed box with six probe connectors along its edges. It runs the Zigbee radio and the firmware, and it is powered through its USB-C port from any 5 V USB adapter that supplies at least 0.5 A. The board adds a filter capacitor to each probe input for steady readings. The box comes in a desk version and a wall-mount version.
 * Soil Moisture Sensor: A capacitive soil moisture probe in its own 3D-printed case, one per plant. It senses the water through its coating rather than through bare metal contacts, so it outlasts the simple two-prong resistive probes in damp soil; the manual explains how to seal it. Its voltage falls as the soil gets wetter, and the controller turns that voltage into a percentage.
 
-Everything needed to build the device is in this repository: the [Gerber files](./Gerbers) for the circuit board, the [print files](./Parts) for the cases, the [prebuilt firmware](./Binaries), the [Home Assistant and Zigbee2MQTT definitions](./Integrations), and the [assembly diagram and the board polarity guide](./Guides). The files are firmware version 1.0.2 and revision 1.1 of the circuit board. The design sources of the circuit board and the cases and the source code of the firmware are not included.
+Everything needed to build the device is in this repository: the [Gerber files](./Gerbers) for the circuit board, the [print files](./Parts) for the cases, the [prebuilt firmware](./Binaries), the [Home Assistant and Zigbee2MQTT definitions](./Integrations), and the [assembly diagram and the board polarity guide](./Guides). The files are firmware version 1.0.3 and revision 1.2 of the circuit board. The design sources of the circuit board and the cases and the source code of the firmware are not included.
 
 ## Features
 
@@ -21,7 +21,7 @@ In your smart home software the Soil Moisture Sensor appears as six moisture sen
 * Raw value: The probe's voltage in millivolts, shown next to each moisture value. It is the number you use to calibrate, it shows at a glance whether a probe is connected, and it arrives together with the moisture value, so it adds no traffic of its own.
 * Calibration: Two settings, the probe voltage in dry soil and in wet soil, stored on the device. Set them once for your probes and your soil, and the percentages mean what they say. The device refuses a value that makes no sense, and the calibration applies to all six probes, so use the same probe type throughout.
 
-An indicator LED on the controller blinks until the device has joined a Zigbee network, the `Identify` function of Home Assistant blinks it again when you need to find the right box, and a button on the module pairs the device with a different network when you move it. The calibration survives a power outage and a re-pairing.
+An indicator LED on the controller blinks until the device has joined a Zigbee network, the `Identify` function of Home Assistant and Zigbee2MQTT blinks it again when you need to find the right box, and a button on the module pairs the device with a different network when you move it. The calibration survives a power outage and a re-pairing.
 
 ## Benefits
 
